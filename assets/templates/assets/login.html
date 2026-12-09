@@ -1,0 +1,79 @@
+
+{% extends "assets/base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-5">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h1 class="h3 text-center mb-2">
+                    ログイン
+                </h1>
+
+                <p class="text-secondary text-center mb-4">
+                    IT資産管理システム
+                </p>
+
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        ユーザー名またはパスワードが正しくありません。
+                    </div>
+                {% endif %}
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="id_username"
+                               class="form-label">
+                            ユーザー名
+                        </label>
+
+                        <input type="text"
+                               name="username"
+                               id="id_username"
+                               class="form-control"
+                               autocomplete="username"
+                               required autofocus>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="id_password"
+                               class="form-label">
+                            パスワード
+                        </label>
+
+                        <input type="password"
+                               name="password"
+                               id="id_password"
+                               class="form-control"
+                               autocomplete="current-password"
+                               required>
+                    </div>
+
+                    <input type="hidden"
+                           name="next"
+                           value="{{ next }}">
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        ログイン
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

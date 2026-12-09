@@ -1,0 +1,37 @@
+
+{% extends "assets/base.html" %}
+
+{% block content %}
+
+<h1 class="h3 mb-4">IT資産の削除</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <p>
+            「{{ asset.name }}」を削除しますか？
+        </p>
+
+        <p class="text-danger">
+            削除したデータは元に戻せません。
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                削除する
+            </button>
+
+            <a href="{% url 'assets:asset_list' %}"
+               class="btn btn-secondary">
+                キャンセル
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

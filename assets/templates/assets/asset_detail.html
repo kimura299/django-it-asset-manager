@@ -1,0 +1,63 @@
+
+{% extends "assets/base.html" %}
+
+{% block content %}
+
+<h1 class="h3 mb-4">IT資産の詳細</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <table class="table">
+            <tr>
+                <th>資産ID</th>
+                <td>{{ asset.id }}</td>
+            </tr>
+            <tr>
+                <th>資産名</th>
+                <td>{{ asset.name }}</td>
+            </tr>
+            <tr>
+                <th>資産種別</th>
+                <td>{{ asset.get_category_display }}</td>
+            </tr>
+            <tr>
+                <th>IPアドレス</th>
+                <td>{{ asset.ip_address|default:"-" }}</td>
+            </tr>
+            <tr>
+                <th>OS</th>
+                <td>{{ asset.os|default:"-" }}</td>
+            </tr>
+            <tr>
+                <th>稼働状態</th>
+                <td>{{ asset.get_status_display }}</td>
+            </tr>
+            <tr>
+                <th>備考</th>
+                <td>{{ asset.description|default:"-" }}</td>
+            </tr>
+            <tr>
+                <th>登録日時</th>
+                <td>{{ asset.created_at|date:"Y/m/d H:i" }}</td>
+            </tr>
+            <tr>
+                <th>更新日時</th>
+                <td>{{ asset.updated_at|date:"Y/m/d H:i" }}</td>
+            </tr>
+        </table>
+
+        <a href="{% url 'assets:asset_update' asset.pk %}"
+           class="btn btn-primary">
+            編集
+        </a>
+
+        <a href="{% url 'assets:asset_list' %}"
+           class="btn btn-secondary">
+            戻る
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}
